@@ -208,6 +208,14 @@ def sync_mode(repo_root: Path, sources: list[dict]) -> int:
     skills_root = repo_root / SKILLS_DIR
     skills_root.mkdir(parents=True, exist_ok=True)
 
+    # Externas que sairam do skills.json: remove as pastas baixadas antes (listadas no .gitignore anterior).
+    gitignore = skills_root / ".gitignore"
+    if gitignore.is_file():
+        previous = re.findall(r"^/([A-Za-z0-9._-]+)/$", gitignore.read_text(encoding="utf-8"), re.M)
+        for name in set(previous) - set(external):
+            remove_tree(skills_root / validate_skill_name(name))
+            remove_tree(repo_root / CLAUDE_DIR / name)
+
     tmp_dir = Path(tempfile.mkdtemp(prefix="skills-sync-"))
     try:
         cloned: dict[str, Path] = {}
@@ -226,7 +234,7 @@ def sync_mode(repo_root: Path, sources: list[dict]) -> int:
     finally:
         remove_tree(tmp_dir)
 
-    (skills_root / ".gitignore").write_text(
+    gitignore.write_text(
         expected_gitignore(set(external)), encoding="utf-8", newline="\n"
     )
 
