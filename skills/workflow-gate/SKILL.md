@@ -72,6 +72,7 @@ Para que qualquer agente novo (local ou container) saiba exatamente quais skills
    - Baixa as skills externas do `skills.json` (clone raso) para `.agents/skills/<nome>/` e gera `.agents/skills/.gitignore` listando essas pastas, para que não entrem no Git.
    - Espelha todas as skills do projeto (próprias + externas) em `.claude/skills/` (ignorado pelo Git), que é onde o Claude Code lê skills de projeto. Codex e Antigravity leem `.agents/skills/` direto.
    - Não escreve em `~/.claude`, `~/.codex`, `~/.gemini` nem `~/.agents`: as skills globais do usuário ficam intactas.
+   - Só sobrescreve ou remove pastas que ele mesmo criou (marcador `.synced-from.json`); skill própria do projeto, versionada ou não, nunca é tocada, e links/junções que saiam do repo são recusados.
    - `python scripts/sync_skills.py --check` confere sem rede (pastas presentes nos dois destinos, flag manual e `.gitignore` atualizado).
 4. **`.gitignore` limpo:** inclua `.claude/skills/` e garanta que caches locais de agentes não entrem no Git (o `.agents/skills/.gitignore` gerado cuida das externas; as próprias continuam versionadas).
 5. **Skill local de Code Review:** se o repo ainda não tiver `.agents/skills/pr-code-review/SKILL.md`, crie uma versão enxuta derivada da Parte 2 de [references/anti-overengineering-e-review.md](references/anti-overengineering-e-review.md) para que **qualquer agente** (Claude, Antigravity ou Codex) execute a mesma revisão independente sem colidir com skills globais.
