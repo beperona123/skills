@@ -23,8 +23,8 @@ Identifique qual modo o usuário pediu (se ambíguo, inspecione o repo e confirm
 
 | Modo | Quando usar | O que faz |
 |---|---|---|
-| **1. Setup (do zero)** | Repo sem workflow gate definido | Pesquisa boas práticas da stack, cria `AGENTS.md` + `CLAUDE.md`, scripts `check`/`gate`, `.agents/skills/pr-code-review/SKILL.md`, `skills.json` + `scripts/sync_skills.py`, `.github/pull_request_template.md` e bateria mínima de testes onde faltar |
-| **2. Melhorar** | Repo já tem parte do workflow, mas com lacunas | Audita o que existe e fecha lacunas (TDD/edge cases, subagente de code review, `sync_skills.py`, PR em PT-BR com tabela, `gh --attach` no lugar de imagens no Git) |
+| **1. Setup (do zero)** | Repo sem workflow gate definido | Pesquisa boas práticas da stack, cria `AGENTS.md` + `CLAUDE.md`, `CONTRIBUTING.md`, scripts `check`/`gate`, `.agents/skills/pr-code-review/SKILL.md`, `skills.json` + `scripts/sync_skills.py`, `.github/pull_request_template.md` e bateria mínima de testes onde faltar |
+| **2. Melhorar** | Repo já tem parte do workflow, mas com lacunas | Audita o que existe e fecha lacunas (TDD/edge cases, subagente de code review, `sync_skills.py`, `CONTRIBUTING.md`, PR em PT-BR com tabela, `gh --attach` no lugar de imagens no Git) |
 | **3. Adaptar** | Repo já tem workflow consolidado ou mudou de stack | Preserva scripts, hooks e convenções que funcionam e pluga apenas as adaptações pedidas sem sobrescrever o que já está maduro |
 | **4. Executar Fluxo & PR** | Entrega de tarefa/feature/fix no dia a dia | Executa Intake → Anti-Overengineering + TDD + edge cases/concorrência → Code Review independente → correções → PR Gate → PR em PT-BR com evidência visual descartável |
 
@@ -79,6 +79,10 @@ Para que qualquer agente novo (local ou container) saiba exatamente quais skills
 6. **Regra de governança no `AGENTS.md`:**
    - Ao entrar no projeto pela primeira vez no ambiente/container, rodar `python scripts/sync_skills.py --check` e, se faltar alguma skill, rodar `python scripts/sync_skills.py`.
    - Sempre que o usuário pedir para incluir uma nova skill no fluxo do projeto, classificá-la (item 1): específica vai para `.agents/skills/<nome>/SKILL.md`; geral do usuário é publicada no repositório de skills dele e declarada em `sources`; de terceiros é declarada em `sources` com o upstream. Depois rodar `python scripts/sync_skills.py` e validar com `--check`.
+7. **`CONTRIBUTING.md` e link no `README.md`:**
+   - Crie (ou atualize) `CONTRIBUTING.md` explicando o fluxo de contribuição para humanos e agentes, a tabela de skills usadas no projeto (com origem: própria, `beperona123/skills` ou terceiros) e os comandos `python scripts/sync_skills.py` e `--check`.
+   - Para instalação avulsa ou global fora do projeto, o ecossistema usa `npx skills add <owner>/<repo>` (CLI padrão compatível com `beperona123/skills`, `mattpocock/skills` e `pbakaus/impeccable`); dentro do projeto, `skills.json` + `sync_skills.py` garante reprodutibilidade automática validada no gate.
+   - Linke o `CONTRIBUTING.md` no `AGENTS.md` e no `README.md` (se houver).
 
 ### Passo D — Contrato Único Multi-Agente (`AGENTS.md` + `CLAUDE.md` + PR Template)
 
